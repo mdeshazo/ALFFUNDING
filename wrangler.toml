@@ -1,14 +1,15 @@
 name = "alffunding"
 main = "worker.mjs"
 compatibility_date = "2024-12-01"
-account_id = "8df1a8fc9cdb76aaf2211a9cf93c2a50"
+# alffunding.com lives on Smartmarketing 26 corp, not the Pipeline Desk account.
+account_id = "b8d7d9860f416f5980d3ed58092ba4ac"
 workers_dev = false
 
-# Same Cloudflare account as pipeline.smartr8.com. Custom domains attach the
-# zone that already hosts alffunding.com.
+# The apex and www already have proxied DNS, so these are routes on that zone
+# rather than Worker custom domains, which refuse to replace those records.
 routes = [
-  { pattern = "alffunding.com", custom_domain = true },
-  { pattern = "www.alffunding.com", custom_domain = true },
+  { pattern = "alffunding.com/*", zone_id = "a1a0146d66759b967ffeae6577cec40b" },
+  { pattern = "www.alffunding.com/*", zone_id = "a1a0146d66759b967ffeae6577cec40b" },
 ]
 
 [[rules]]
