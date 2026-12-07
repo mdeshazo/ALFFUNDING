@@ -1,0 +1,22 @@
+name = "alffunding"
+main = "worker.mjs"
+compatibility_date = "2024-12-01"
+account_id = "8df1a8fc9cdb76aaf2211a9cf93c2a50"
+workers_dev = false
+
+# Same Cloudflare account as pipeline.smartr8.com. Custom domains attach the
+# zone that already hosts alffunding.com.
+routes = [
+  { pattern = "alffunding.com", custom_domain = true },
+  { pattern = "www.alffunding.com", custom_domain = true },
+]
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+# Secret, set in Cloudflare and never committed:
+#   npx wrangler secret put PIPELINE_WEB_TOKEN
+# Optional override:
+#   PIPELINE_URL
