@@ -155,3 +155,10 @@ def test_brain_untouched_without_grok(monkeypatch, tmp_path):
     monkeypatch.setenv("ALF_BRAIN", "claude")
     brain = Brain(StateManager(str(tmp_path / "s.db")))
     assert brain.transport is None
+
+
+def test_non_grok_model_never_runs(fake_grok):
+    t = grok.GrokTransport(model="claude-sonnet-5-5")
+    assert asyncio.run(t("hi", timeout=30)) == ""
+    assert "prepaid credit" in t.paused_reason
+    assert _calls(fake_grok) == []

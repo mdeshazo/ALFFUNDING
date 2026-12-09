@@ -202,7 +202,7 @@ class GrokTransport:
 
     def __init__(self, model: str = "", max_calls_per_day: int = DEFAULT_MAX_CALLS,
                  env: dict | None = None):
-        self.model = model
+        self.model = model.strip()
         self.max_calls_per_day = max_calls_per_day
         self.env = env
         self.unavailable = ""
@@ -214,6 +214,11 @@ class GrokTransport:
     # Brain reads this to skip calls, the way it does for a usage limit.
     @property
     def paused_reason(self) -> str:
+        if self.model and not self.model.lower().startswith("grok"):
+            # On X Subscription plans only Grok models draw from the plan's
+            # pool; Claude, Gemini and other models bill prepaid credit.
+            return (f"ALF_GROK_MODEL={self.model} isn't a Grok model, and other models bill "
+                    "prepaid credit instead of your plan. Use a grok model or leave it blank.")
         if self.unavailable:
             return self.unavailable
         if time.monotonic() < self.paused_until:

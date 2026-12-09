@@ -86,7 +86,11 @@ Then set `ALF_BRAIN=grok` in `sellbird/.env` and restart `sellbird run`.
   to call a `grok` whose `--help` lacks those flags.
 - **Limits.** Grok has no usage meter Sellbird can read, so it stops at
   `ALF_GROK_MAX_CALLS` calls a day (300) and pauses an hour when Grok reports a
-  usage limit.
+  usage limit. On X Subscription plans the weekly pool is shared with the Grok
+  apps and Grok Bot, so Sellbird's nights come out of the same pool.
+- **Grok models only.** Only Grok models draw from the plan's pool; other
+  models bill prepaid credit, so Sellbird refuses a non Grok `ALF_GROK_MODEL`.
+  Keep Auto Top-up off in your xAI billing settings.
 - **Untested against the real CLI.** The adapter follows Grok Build's
   documented headless flags and passed its tests against a stand-in. Run
   `sellbird alf-grok --test` after every Grok update before you rely on it.
