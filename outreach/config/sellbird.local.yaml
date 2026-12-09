@@ -9,14 +9,14 @@
 #   1. persona.email: the sending mailbox you connect (`sellbird gmail auth` or
 #      `sellbird microsoft auth`). Use a separate sending domain from your
 #      main business email.
-#   2. compliance.postal_address: the company's legal name, its license number
-#      and its street address. The sellbird-alf extension holds every cold email
-#      while COMPANY NAME, COMPANY NMLS or STREET ADDRESS is still there.
+#   2. compliance.postal_address: ALF Funding Corp's NMLS number. The
+#      sellbird-alf extension holds every cold email while COMPANY NMLS is
+#      still there.
 #   3. product.offer.booking_url: the Microsoft Bookings page for the program.
 
 persona:
   name: "Myke DeShazo"
-  company: "ALF Funding"
+  company: "ALF Funding Corp"
   role: "Loan Officer"
   email: "myke@alffunding.com"          # SET ME: the mailbox Sellbird sends from
   linkedin: ""
@@ -146,10 +146,10 @@ compliance:
   # Added under every cold email at send time. CAN-SPAM needs a real postal
   # address. The license and business purpose lines ride along here so every
   # cold email carries them. The sellbird-alf extension holds cold email while
-  # COMPANY NAME, COMPANY NMLS or STREET ADDRESS is still in this block.
+  # COMPANY NMLS is still in this block.
   postal_address: |-
-    ALF Funding, a dba of COMPANY NAME, NMLS #COMPANY NMLS
-    STREET ADDRESS, Scottsdale, AZ ZIP
+    ALF Funding Corp, NMLS #COMPANY NMLS
+    1225 West Washington St, Suite 112, Tempe, AZ 85281
     Myke DeShazo, NMLS #1912347. Equal Housing Opportunity.
     Business purpose loans on investment property only. Not for owner occupied homes or personal, family or household use.
     This is not a commitment to lend. All loans are subject to credit approval, underwriting and appraisal.

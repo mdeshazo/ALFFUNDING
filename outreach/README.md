@@ -30,8 +30,8 @@ Then, before the first cold email:
    `channels.email.provider`, then run `sellbird microsoft auth` or
    `sellbird gmail auth`.
 2. **Warm it up** for at least two weeks and set `channels.email.warmup.start_date`.
-3. **Company details** in `compliance.postal_address`: replace `COMPANY NAME`,
-   `COMPANY NMLS`, `STREET ADDRESS` and `ZIP`. Cold email is held until you do.
+3. **Company NMLS** in `compliance.postal_address`: replace `COMPANY NMLS` with
+   ALF Funding Corp's NMLS number. Cold email is held until you do.
 4. **Booking link.** Paste the Microsoft Bookings URL into
    `product.offer.booking_url` and switch `booking_method` to `calendar_link`.
 5. **Address checker.** Add a Reoon or ZeroBounce key to `sellbird/.env`.
