@@ -7,16 +7,17 @@
 #
 # Three things to fill in before the first cold email (marked SET ME):
 #   1. persona.email: the sending mailbox you connect (`sellbird gmail auth` or
-#      `sellbird microsoft auth`). Use a separate sending domain, not
-#      zoomhomelending.com, and get Zoom compliance's OK on the setup.
-#   2. compliance.postal_address: the office street address. The sellbird-alf
-#      extension holds every cold email while the placeholder is still there.
+#      `sellbird microsoft auth`). Use a separate sending domain from your
+#      main business email.
+#   2. compliance.postal_address: the company's legal name, its license number
+#      and its street address. The sellbird-alf extension holds every cold email
+#      while COMPANY NAME, COMPANY NMLS or STREET ADDRESS is still there.
 #   3. product.offer.booking_url: the Microsoft Bookings page for the program.
 
 persona:
   name: "Myke DeShazo"
   company: "ALF Funding"
-  role: "Executive Loan Officer"
+  role: "Loan Officer"
   email: "myke@alffunding.com"          # SET ME: the mailbox Sellbird sends from
   linkedin: ""
   tone: "casual, warm, direct, like a smart friend over coffee; plain English, no jargon, no hype"
@@ -24,17 +25,18 @@ persona:
 product:
   name: "ALF Funding"
   description: >-
-    Financing for assisted living facility owners, from six bed residential care
-    homes to larger communities. Rate and term refinance, cash out refinance,
-    purchase, and renovation or expansion loans, sized around how a care home
-    actually runs: licensing, census, staffing and income. One loan officer from
-    first call to close, with access to 200+ investor partners for programs a
-    bank won't touch. Offered through Zoom Home Lending. Some facility loans are
-    business purpose or commercial loans placed with partner lenders.
+    Business purpose loans for investors who own assisted living facilities as
+    investment property, from six bed residential care homes to larger
+    communities. Rate and term refinance, cash out refinance, purchase, and
+    renovation or expansion loans, sized around how a care home actually runs:
+    licensing, census, staffing and income. One loan officer from first call to
+    close, with access to 200+ investor partners for programs a bank won't
+    touch. Business purpose and investment property only: never a home the
+    borrower lives in, and never a loan for personal, family or household use.
   pricing: >-
-    No cost for the initial review. Rates, APR and fees depend on the program,
-    the property and the borrower, and come on a Loan Estimate before anything
-    is committed. Never quote a rate, APR, payment or loan amount in email.
+    No cost for the initial review. Rates and fees depend on the program, the
+    property and the borrower, and come in written terms before anything is
+    committed. Never quote a rate, APR, payment or loan amount in email.
   key_benefits:
     - "Built for licensed care homes, which banks often treat like a house or a hotel and get wrong"
     - "Rate and term refi to replace a balloon, a high rate or a short term with a payment they can plan around"
@@ -48,6 +50,7 @@ product:
     "not interested": "No worries at all. If anything changes with the property or the loan, you know where to find us."
     "my bank said no": "That happens a lot with licensed homes. Banks don't know how to read care home income. We work with lenders that do, subject to underwriting and appraisal of course."
     "how much can I get": "It depends on the appraised value, the program, credit, and how the home performs. A quick review gets you a realistic range. Nothing is final until underwriting and appraisal."
+    "I live in the home": "Thanks for telling me. We only do business purpose loans on investment property, so we're not the right fit for a home you live in."
   offer:
     primary: "A financing review for their assisted living home: what's possible, what it costs, and what could get in the way"
     entry: "A free 15 minute review of their current loan and options, with no credit pull"
@@ -101,7 +104,7 @@ channels:
     max_daily_sends: 40
     require_approval: true       # every email waits for Myke's OK in the Outbox
     link_domains: ["alffunding.com"]
-    phone_numbers: ["+1 623 401 3643"]
+    phone_numbers: ["+1 480 206 9290"]
     send_to_risky: false
     max_bounce_rate: 0.03
     warmup:
@@ -136,16 +139,16 @@ usage:
 
 compliance:
   # Added under every cold email at send time. CAN-SPAM needs a real postal
-  # address. The NMLS and Equal Housing lines ride along here so every cold
-  # email carries them. The sellbird-alf extension holds cold email while
-  # STREET ADDRESS is still in this block.
+  # address. The license and business purpose lines ride along here so every
+  # cold email carries them. The sellbird-alf extension holds cold email while
+  # COMPANY NAME, COMPANY NMLS or STREET ADDRESS is still in this block.
   postal_address: |-
-    ALF Funding, offered through Zoom Home Lending
+    ALF Funding, a dba of COMPANY NAME, NMLS #COMPANY NMLS
     STREET ADDRESS, Scottsdale, AZ ZIP
-    Myke DeShazo, Executive Loan Officer, NMLS #1912347
-    Zoom Home Lending NMLS #2620616. Equal Housing Lender.
+    Myke DeShazo, NMLS #1912347. Equal Housing Opportunity.
+    Business purpose loans on investment property only. Not for owner occupied homes or personal, family or household use.
     This is not a commitment to lend. All loans are subject to credit approval, underwriting and appraisal.
-    (623) 401-3643
+    (480) 206-9290
   opt_out_line: "Not the right fit? Just reply and let me know, and I won't email you again."
   do_not_contact: []
   precleared:

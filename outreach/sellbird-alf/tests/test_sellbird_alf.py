@@ -29,7 +29,10 @@ def test_clean_email_passes():
     ("we have the lowest rates in Arizona", "approval"),
     ("we help nursing home owners", "nursing home"),
     ("Call me at (480) 389-3038", "389-3038"),
-    ("text 480.206.9290", "mobile"),
+    ("text 623.401.3643", "401-3643"),
+    ("We're with Zoom Home Lending", "former employer"),
+    ("Great for first time buyers", "consumer"),
+    ("Refinance your primary residence", "consumer"),
 ])
 def test_problems_flagged(text, expect):
     found = compliance.problems("subject", text)
@@ -37,7 +40,7 @@ def test_problems_flagged(text, expect):
 
 
 def test_office_number_is_fine():
-    assert compliance.problems("s", "Call the office at (623) 401-3643") == []
+    assert compliance.problems("s", "Call the office at (480) 206-9290") == []
 
 
 def _config(address):
@@ -46,7 +49,8 @@ def _config(address):
 
 def test_footer_placeholder():
     assert compliance.footer_placeholder(_config("STREET ADDRESS, Scottsdale, AZ ZIP")) == "STREET ADDRESS"
-    assert compliance.footer_placeholder(_config("7000 E Example Rd, Scottsdale, AZ 85251")) == ""
+    assert compliance.footer_placeholder(_config("COMPANY NAME, NMLS #COMPANY NMLS")) == "COMPANY NAME, COMPANY NMLS"
+    assert compliance.footer_placeholder(_config("Example Capital LLC, NMLS #123\n7000 E Example Rd, Scottsdale, AZ 85251")) == ""
 
 
 def _check(body, cold=True, address="7000 E Example Rd"):

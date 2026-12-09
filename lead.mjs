@@ -86,7 +86,7 @@ export function buildLead(input) {
   if (amount === null) throw new FieldError("amount", "Enter the loan amount as a dollar amount, or leave it blank.");
   // Phone and email stay in their own fields. The summary is copied into notes and then scrubbed.
   // Source stays smartr8.com because that is a source Pipeline Desk already accepts.
-  const summary = `ALF Funding 2099. Assisted Living Facility Financing. Goal: ${goal}. Licensed Beds: ${beds}. Est. value: ${moneyLabel(value)}.`;
+  const summary = `ALF Funding 2099. Assisted Living Facility Financing. Business purpose, investment property only. Goal: ${goal}. Licensed Beds: ${beds}. Est. value: ${moneyLabel(value)}.`;
   return {
     ext_id: extId,
     source: "smartr8.com",

@@ -35,7 +35,7 @@ async def compliance_rule(check):
     if check.cold:
         marker = compliance.footer_placeholder(check.config)
         if marker:
-            return Hold(f"the compliance footer still says {marker}; add the office street address in sellbird.local.yaml")
+            return Hold(f"the compliance footer still says {marker}; fill it in under compliance.postal_address in sellbird.local.yaml")
     found = compliance.problems(check.item.get("subject", ""), check.item.get("body", ""))
     if found:
         return Hold("edit before sending: " + "; ".join(found))

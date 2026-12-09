@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-# A rate or amount in a cold email needs an APR and a Loan Estimate behind it.
+# A rate or amount in a cold email needs written terms behind it.
 # Keep them out of email entirely.
 _RATE = re.compile(r"\d+(?:\.\d+)?\s?%|\bAPRs?\b|\bpercent\b|\bbasis points?\b|\bbps\b", re.I)
 _AMOUNT = re.compile(r"\$\s?\d")
@@ -27,15 +27,22 @@ _APPROVAL = re.compile(
 
 _NURSING_HOME = re.compile(r"\bnursing\s+homes?\b", re.I)
 
+# Business purpose only: no former employer, no consumer or owner occupied offers.
+_FORMER_EMPLOYER = re.compile(r"\bzoom\s*home\s*lending\b|\bzoomhomelending\b|\badaxa\b", re.I)
+_CONSUMER = re.compile(
+    r"\b(?:owner[\s-]occupied|primary\s+residence|your\s+(?:own\s+)?home\s+you\s+live\s+in"
+    r"|first[\s-]time\s+(?:home\s*)?buyers?|FHA|VA\s+loans?|HELOC)\b", re.I)
+
 # Retired or private numbers that must never reach a client.
 RETIRED_NUMBERS = {
-    "4803893038": "the old office line (480) 389-3038",
+    "4803893038": "the old Zoom office line (480) 389-3038",
+    "6234013643": "the old line (623) 401-3643",
     "4802209270": "the retired Adaxa line (480) 220-9270",
     "9494185486": "the retired Adaxa line (949) 418-5486",
-    "4802069290": "a mobile number",
 }
+CURRENT_NUMBER = "(480) 206-9290"
 
-FOOTER_PLACEHOLDERS = ("STREET ADDRESS",)
+FOOTER_PLACEHOLDERS = ("COMPANY NAME", "COMPANY NMLS", "STREET ADDRESS")
 
 
 def _digits(text: str) -> str:
@@ -47,7 +54,7 @@ def problems(subject: str, body: str) -> list[str]:
     text = f"{subject or ''}\n{body or ''}"
     found: list[str] = []
     if _RATE.search(text):
-        found.append("it mentions a rate, APR or percentage; rates go on a Loan Estimate, not in email")
+        found.append("it mentions a rate, APR or percentage; rates go in written terms, not in email")
     if _AMOUNT.search(text):
         found.append("it names a dollar amount; keep loan amounts and values out of email")
     hit = _APPROVAL.search(text)
@@ -55,10 +62,15 @@ def problems(subject: str, body: str) -> list[str]:
         found.append(f'it uses approval or guarantee language ("{hit.group(0)}"); say "subject to underwriting and appraisal" instead')
     if _NURSING_HOME.search(text):
         found.append('it says "nursing home"; say "assisted living facility" or "care home"')
+    if _FORMER_EMPLOYER.search(text):
+        found.append("it names a former employer; leave Zoom Home Lending and Adaxa out")
+    hit = _CONSUMER.search(text)
+    if hit:
+        found.append(f'it offers a consumer or owner occupied product ("{hit.group(0)}"); business purpose investment loans only')
     digits = _digits(text)
     for number, label in RETIRED_NUMBERS.items():
         if number in digits:
-            found.append(f"it gives {label}; use (623) 401-3643")
+            found.append(f"it gives {label}; use {CURRENT_NUMBER}")
     return found
 
 
@@ -66,7 +78,5 @@ def footer_placeholder(config) -> str:
     """The placeholder still sitting in the compliance footer, or ''."""
     compliance = getattr(config, "compliance", None)
     address = str(getattr(compliance, "postal_address", "") or "")
-    for marker in FOOTER_PLACEHOLDERS:
-        if marker in address:
-            return marker
-    return ""
+    missing = [marker for marker in FOOTER_PLACEHOLDERS if marker in address]
+    return ", ".join(missing)

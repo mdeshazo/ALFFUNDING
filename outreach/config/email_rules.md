@@ -6,8 +6,8 @@ that breaks the compliance rules below.
 
 ## Who we're writing to
 
-Owners and administrators of licensed assisted living facilities, mostly small
-residential care homes (5 to 20 beds) in Arizona. They run a care business out
+Investors who own licensed assisted living facilities as investment property,
+mostly small residential care homes (5 to 20 beds) in Arizona. They run a care business out
 of real estate. They're busy, practical, and tired of banks that don't
 understand their income.
 
@@ -48,7 +48,11 @@ Never say "nursing home".
 ## Compliance rules (never break these)
 
 - Never state a rate, APR, payment, percentage, loan amount, or maximum LTV.
-  Rates belong on a Loan Estimate, not in a cold email.
+  Rates belong in written terms, not in a cold email.
+- Every loan is a business purpose loan on investment property. Never offer
+  financing for a home the owner lives in, or for personal, family or household
+  use. If a reply says they live in the home, thank them and say it's not a fit.
+- Never mention a former employer.
 - Never say or imply approval: no "approved", "pre approved", "guaranteed",
   "you qualify", "you will qualify", or "no credit check".
 - When talking about what's possible, use conditional language: "depending on
@@ -58,7 +62,7 @@ Never say "nursing home".
 - Facility loans may be business purpose or commercial loans placed with partner
   lenders. Don't promise who the lender will be. "200+ investor partners" is the
   correct phrase, never "200+ lenders".
-- The only phone number allowed is (623) 401-3643. The only link allowed is
+- The only phone number allowed is (480) 206-9290. The only link allowed is
   alffunding.com.
 - Don't write a signature block, NMLS lines, an address or an opt out line.
   Sellbird adds the compliance footer when it sends. Sign off with just "Myke".

@@ -9,9 +9,9 @@ This folder adds ALF Funding on top of a pinned Sellbird release:
 
 | | What it does |
 |---|---|
-| `config/sellbird.local.yaml` | Persona, product, offer and targeting for assisted living owners in Phoenix, Scottsdale, Mesa and Tucson. Footer carries NMLS #1912347, Zoom Home Lending NMLS #2620616, Equal Housing Lender and (623) 401-3643. |
+| `config/sellbird.local.yaml` | Persona, product, offer and targeting for assisted living owners in Phoenix, Scottsdale, Mesa and Tucson. Business purpose investment property loans only. Footer carries the company name and NMLS, NMLS #1912347, Equal Housing Opportunity, the business purpose notice and (480) 206-9290. |
 | `config/email_rules.md` | How every email is written: voice, length, and the compliance rules (no rates, no approval language, "assisted living", never "nursing home"). |
-| `sellbird-alf/` | An extension: holds any email that quotes a rate, APR, percentage or dollar amount, uses approval or guarantee language, says "nursing home", or gives a retired phone number. Holds every cold email until the footer has a real street address. Teaches OpenStreetMap discovery to find assisted living facilities. Sends warm replies to Pipeline Desk. |
+| `sellbird-alf/` | An extension: holds any email that quotes a rate, APR, percentage or dollar amount, uses approval or guarantee language, says "nursing home", names Zoom Home Lending or Adaxa, offers an owner occupied or consumer product, or gives a retired phone number. Holds every cold email until the footer has the real company name, company NMLS and street address. Teaches OpenStreetMap discovery to find assisted living facilities. Sends warm replies to Pipeline Desk. |
 | `setup.sh` | Clones Sellbird at the tested commit, installs it and the extension, copies the config in. |
 
 ## Set it up
@@ -24,14 +24,13 @@ cd sellbird && source ../.venv/bin/activate
 
 Then, before the first cold email:
 
-1. **Sending mailbox.** Use a separate domain (a mailbox on alffunding.com or
-   similar), never zoomhomelending.com. Set `persona.email` and
+1. **Sending mailbox.** Use a separate domain from your main business email
+   (a mailbox on alffunding.com or similar). Set `persona.email` and
    `channels.email.provider`, then run `sellbird microsoft auth` or
-   `sellbird gmail auth`. Get Zoom compliance's OK on the mailbox and the
-   templates before going live.
+   `sellbird gmail auth`.
 2. **Warm it up** for at least two weeks and set `channels.email.warmup.start_date`.
-3. **Office street address** in `compliance.postal_address` (replace
-   `STREET ADDRESS` and `ZIP`). Cold email is held until you do.
+3. **Company details** in `compliance.postal_address`: replace `COMPANY NAME`,
+   `COMPANY NMLS`, `STREET ADDRESS` and `ZIP`. Cold email is held until you do.
 4. **Booking link.** Paste the Microsoft Bookings URL into
    `product.offer.booking_url` and switch `booking_method` to `calendar_link`.
 5. **Address checker.** Add a Reoon or ZeroBounce key to `sellbird/.env`.
@@ -77,16 +76,20 @@ retries next cycle.
 ## Rules worth knowing
 
 - **Approval stays on.** `require_approval: true` means every email waits for
-  you. Turn on autopilot only after the templates have Zoom's sign off.
+  you. Turn on autopilot only after you're confident in the templates.
 - **CAN-SPAM.** Every cold email carries the postal address and an opt out
   line, and Sellbird honors opt outs at once.
-- **"ALF Funding" is a marketing name.** Advertising under a name that isn't
-  on Zoom Home Lending's NMLS record can be a licensing problem. Confirm Zoom
-  compliance has approved it, and keep "offered through Zoom Home Lending" in
-  the footer.
-- **Business purpose loans.** Some facility loans are commercial or business
-  purpose loans placed with partner lenders. The email rules keep the copy
-  from promising who the lender is.
+- **Licensing.** In Arizona, "commercial property" means anything that isn't a
+  one to four unit home. Most residential care homes are one to four unit
+  homes, so brokering them takes a mortgage broker license, even for business
+  purpose loans. Make sure the company holds the right Arizona license and
+  that your NMLS record shows it as your sponsor before the first email.
+- **"ALF Funding" is a trade name.** List it on the company's NMLS record as a
+  trade name so advertising under it matches the license.
+- **Business purpose only.** Every loan is for investment property held for
+  business. The email rules and the send rule keep owner occupied and consumer
+  offers out of the copy, and a borrower who lives in the home is told it isn't
+  a fit.
 - **License.** Sellbird is AGPL-3.0 and so is `sellbird-alf`. Running it for
   ALF Funding is fine. Offering it to other people as a hosted service would
   mean publishing your changes.
