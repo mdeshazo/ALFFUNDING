@@ -129,12 +129,17 @@ channels:
     max_daily_connections: 0
     max_daily_messages: 0
 
+# Night shift: Sellbird does its thinking (finding facilities, writing drafts,
+# answering replies) from 8pm to 7am Phoenix time, while you're not using your
+# Claude plan. During the day "quiet hours" only send approved cold email inside
+# each recipient's 9:00 to 4:30 window and read replies. Approved answers to
+# replies also wait for the evening, so answer a hot lead yourself.
 usage:
-  max_daily_claude_percent: 60
+  max_daily_claude_percent: 80
   heartbeat_interval_minutes: 15
   quiet_hours:
-    start: "20:00"
-    end: "07:00"
+    start: "07:00"
+    end: "20:00"
     timezone: "America/Phoenix"
 
 compliance:

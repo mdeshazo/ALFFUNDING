@@ -12,6 +12,7 @@ This folder adds ALF Funding on top of a pinned Sellbird release:
 | `config/sellbird.local.yaml` | Persona, product, offer and targeting for assisted living owners in Phoenix, Scottsdale, Mesa and Tucson. Business purpose investment property loans only. Footer carries the company name and NMLS, NMLS #1912347, Equal Housing Opportunity, the business purpose notice and (480) 206-9290. |
 | `config/email_rules.md` | How every email is written: voice, length, and the compliance rules (no rates, no approval language, "assisted living", never "nursing home"). |
 | `sellbird-alf/` | An extension: holds any email that quotes a rate, APR, percentage or dollar amount, uses approval or guarantee language, says "nursing home", names Zoom Home Lending or Adaxa, offers an owner occupied or consumer product, or gives a retired phone number. Holds every cold email until the footer has the real company name, company NMLS and street address. Teaches OpenStreetMap discovery to find assisted living facilities. Sends warm replies to Pipeline Desk. |
+| `sellbird-alf/` (Grok) | With `ALF_BRAIN=grok`, Sellbird thinks through Grok Build on your SuperGrok plan instead of Claude Code. |
 | `setup.sh` | Clones Sellbird at the tested commit, installs it and the extension, copies the config in. |
 
 ## Set it up
@@ -50,6 +51,45 @@ sellbird dashboard             # approve drafts in Outbound
 sellbird run                   # the loop: write, send approved mail, read replies
 sellbird alf-pipeline --dry-run  # who would go to Pipeline Desk right now
 ```
+
+## Night shift
+
+Sellbird does its thinking from 8pm to 7am Phoenix time: finding facilities,
+writing drafts and answering replies, while you aren't using your plan. Approve
+drafts in the morning. During the day it only reads replies and sends approved
+cold email inside each recipient's 9:00 to 4:30 window. Approved answers to
+replies wait for the evening, so answer a hot lead yourself. It may use up to
+80% of the plan's limits (`usage.max_daily_claude_percent`), and overnight use
+still counts toward the plan's weekly limit. Change the hours under
+`usage.quiet_hours`.
+
+## Thinking with Grok instead of Claude
+
+Sellbird thinks through Claude Code by default. The extension can switch it to
+xAI's Grok Build on a SuperGrok or X Premium+ plan, without changing Sellbird:
+
+```bash
+curl -fsSL https://x.ai/cli/install.sh | bash   # install Grok Build
+grok login                                       # sign in with the subscription
+sellbird alf-grok --test                         # checks flags, login, and one tiny call
+```
+
+Then set `ALF_BRAIN=grok` in `sellbird/.env` and restart `sellbird run`.
+`ALF_BRAIN=claude` switches back.
+
+- **No API bill.** Sellbird hides `XAI_API_KEY` and `GROK_CODE_XAI_API_KEY` from
+  Grok so every call runs on the subscription login. `ALF_GROK_USE_API_KEY=1`
+  would allow per-call billing; leave it unset.
+- **No tools.** Each call runs in an empty temporary folder with every Grok
+  tool denied (shell, files, web, subagents, MCP), one turn, and no memory. A
+  reply from a run that used more than one turn is thrown away. Sellbird refuses
+  to call a `grok` whose `--help` lacks those flags.
+- **Limits.** Grok has no usage meter Sellbird can read, so it stops at
+  `ALF_GROK_MAX_CALLS` calls a day (300) and pauses an hour when Grok reports a
+  usage limit.
+- **Untested against the real CLI.** The adapter follows Grok Build's
+  documented headless flags and passed its tests against a stand-in. Run
+  `sellbird alf-grok --test` after every Grok update before you rely on it.
 
 ## Where the facilities come from
 
