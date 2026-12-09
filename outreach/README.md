@@ -1,0 +1,92 @@
+# ALF Funding outreach
+
+Cold email to assisted living facility owners, run by [Sellbird](https://github.com/ethanplusai/sellbird)
+on your own machine and your Claude plan. Sellbird finds facilities, finds the
+owner, checks the address, writes a short personal sequence, and drafts answers
+to replies. Nothing goes out until you approve it in the Outbox.
+
+This folder adds ALF Funding on top of a pinned Sellbird release:
+
+| | What it does |
+|---|---|
+| `config/sellbird.local.yaml` | Persona, product, offer and targeting for assisted living owners in Phoenix, Scottsdale, Mesa and Tucson. Footer carries NMLS #1912347, Zoom Home Lending NMLS #2620616, Equal Housing Lender and (623) 401-3643. |
+| `config/email_rules.md` | How every email is written: voice, length, and the compliance rules (no rates, no approval language, "assisted living", never "nursing home"). |
+| `sellbird-alf/` | An extension: holds any email that quotes a rate, APR, percentage or dollar amount, uses approval or guarantee language, says "nursing home", or gives a retired phone number. Holds every cold email until the footer has a real street address. Teaches OpenStreetMap discovery to find assisted living facilities. Sends warm replies to Pipeline Desk. |
+| `setup.sh` | Clones Sellbird at the tested commit, installs it and the extension, copies the config in. |
+
+## Set it up
+
+```bash
+cd outreach
+./setup.sh
+cd sellbird && source ../.venv/bin/activate
+```
+
+Then, before the first cold email:
+
+1. **Sending mailbox.** Use a separate domain (a mailbox on alffunding.com or
+   similar), never zoomhomelending.com. Set `persona.email` and
+   `channels.email.provider`, then run `sellbird microsoft auth` or
+   `sellbird gmail auth`. Get Zoom compliance's OK on the mailbox and the
+   templates before going live.
+2. **Warm it up** for at least two weeks and set `channels.email.warmup.start_date`.
+3. **Office street address** in `compliance.postal_address` (replace
+   `STREET ADDRESS` and `ZIP`). Cold email is held until you do.
+4. **Booking link.** Paste the Microsoft Bookings URL into
+   `product.offer.booking_url` and switch `booking_method` to `calendar_link`.
+5. **Address checker.** Add a Reoon or ZeroBounce key to `sellbird/.env`.
+   Without one, found addresses stay guesses and are never sent.
+6. **Pipeline Desk.** Put the same `PIPELINE_WEB_TOKEN` the alffunding.com
+   Worker uses into `sellbird/.env`.
+
+Edit settings in `config/`, not in the checkout, then run `./setup.sh --config-only`.
+Don't run `sellbird train`: it rewrites `sellbird.local.yaml` from scratch.
+
+## Run it
+
+```bash
+sellbird discover --estimate   # the 16 searches, free on OpenStreetMap
+sellbird discover
+sellbird dashboard             # approve drafts in Outbound
+sellbird run                   # the loop: write, send approved mail, read replies
+sellbird alf-pipeline --dry-run  # who would go to Pipeline Desk right now
+```
+
+## Where the facilities come from
+
+OpenStreetMap is free but thin for small residential care homes. Better sources:
+
+- **The state license list.** ADHS publishes Arizona's licensed assisted
+  living homes and centers (AZ Care Check), with licensee names. It usually
+  has no email addresses, so add emails first, then load the rows that have one
+  with `sellbird import facilities.csv` (columns: email, name, title, company,
+  phone). Imported people wait for a campaign; nobody is emailed on import.
+- **DataForSEO** (Google Maps listings, about $0.37 per 1,000):
+  `sellbird discover --provider dataforseo`. Every paid search shows its cost first.
+
+## Warm leads into Pipeline Desk
+
+When the reply handler marks someone interested, they accept the review, or a
+meeting is booked, the extension sends them to Pipeline Desk's
+`/api/ingest/web`, the same door the alffunding.com form uses: source
+`smartr8.com`, program Non-QM, purpose Cash-out refi, amount TBD, owned by
+Myke. It sends name, email, phone, city, state, the facility name and why
+they're warm, never the email thread. Each person goes once; a failed send
+retries next cycle.
+
+## Rules worth knowing
+
+- **Approval stays on.** `require_approval: true` means every email waits for
+  you. Turn on autopilot only after the templates have Zoom's sign off.
+- **CAN-SPAM.** Every cold email carries the postal address and an opt out
+  line, and Sellbird honors opt outs at once.
+- **"ALF Funding" is a marketing name.** Advertising under a name that isn't
+  on Zoom Home Lending's NMLS record can be a licensing problem. Confirm Zoom
+  compliance has approved it, and keep "offered through Zoom Home Lending" in
+  the footer.
+- **Business purpose loans.** Some facility loans are commercial or business
+  purpose loans placed with partner lenders. The email rules keep the copy
+  from promising who the lender is.
+- **License.** Sellbird is AGPL-3.0 and so is `sellbird-alf`. Running it for
+  ALF Funding is fine. Offering it to other people as a hosted service would
+  mean publishing your changes.

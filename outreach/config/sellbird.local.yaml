@@ -1,0 +1,163 @@
+# ALF Funding outreach: Sellbird trained for assisted living facility owners.
+#
+# setup.sh copies this file into the Sellbird checkout as sellbird.local.yaml,
+# which Sellbird reads in place of its own sellbird.yaml. Edit it here and
+# re-run setup.sh (or `./setup.sh --config-only`) so the repo stays the source
+# of truth.
+#
+# Three things to fill in before the first cold email (marked SET ME):
+#   1. persona.email: the sending mailbox you connect (`sellbird gmail auth` or
+#      `sellbird microsoft auth`). Use a separate sending domain, not
+#      zoomhomelending.com, and get Zoom compliance's OK on the setup.
+#   2. compliance.postal_address: the office street address. The sellbird-alf
+#      extension holds every cold email while the placeholder is still there.
+#   3. product.offer.booking_url: the Microsoft Bookings page for the program.
+
+persona:
+  name: "Myke DeShazo"
+  company: "ALF Funding"
+  role: "Executive Loan Officer"
+  email: "myke@alffunding.com"          # SET ME: the mailbox Sellbird sends from
+  linkedin: ""
+  tone: "casual, warm, direct, like a smart friend over coffee; plain English, no jargon, no hype"
+
+product:
+  name: "ALF Funding"
+  description: >-
+    Financing for assisted living facility owners, from six bed residential care
+    homes to larger communities. Rate and term refinance, cash out refinance,
+    purchase, and renovation or expansion loans, sized around how a care home
+    actually runs: licensing, census, staffing and income. One loan officer from
+    first call to close, with access to 200+ investor partners for programs a
+    bank won't touch. Offered through Zoom Home Lending. Some facility loans are
+    business purpose or commercial loans placed with partner lenders.
+  pricing: >-
+    No cost for the initial review. Rates, APR and fees depend on the program,
+    the property and the borrower, and come on a Loan Estimate before anything
+    is committed. Never quote a rate, APR, payment or loan amount in email.
+  key_benefits:
+    - "Built for licensed care homes, which banks often treat like a house or a hotel and get wrong"
+    - "Rate and term refi to replace a balloon, a high rate or a short term with a payment they can plan around"
+    - "Cash out to fund upgrades, a second location, or paying off costly debt"
+    - "Purchase and expansion financing: add beds, update for code, improve accessibility"
+    - "Can look at personal income, business income or the property's cash flow, depending on the program"
+    - "Checking options doesn't pull credit; a hard pull only happens later, with their OK"
+  objection_responses:
+    "already have a lender": "Makes sense. Most owners we talk to have one. The question is whether that loan still fits how the home runs today, like a balloon coming due or a rate that reset. Worth a 15 minute look?"
+    "rates are too high": "Fair. A lot of owners are waiting. The ones we help now usually have a balloon, a short term, or equity they need for beds or repairs, where waiting costs more than the rate. If that's not you, no problem."
+    "not interested": "No worries at all. If anything changes with the property or the loan, you know where to find us."
+    "my bank said no": "That happens a lot with licensed homes. Banks don't know how to read care home income. We work with lenders that do, subject to underwriting and appraisal of course."
+    "how much can I get": "It depends on the appraised value, the program, credit, and how the home performs. A quick review gets you a realistic range. Nothing is final until underwriting and appraisal."
+  offer:
+    primary: "A financing review for their assisted living home: what's possible, what it costs, and what could get in the way"
+    entry: "A free 15 minute review of their current loan and options, with no credit pull"
+    entry_ideas:
+      - "Check whether a balloon or rate reset on the current loan is coming up"
+      - "A realistic cash out range for adding beds or a second home, subject to underwriting and appraisal"
+    goal: "book_call"
+    booking_method: "ask_preference"   # switch to calendar_link once booking_url is set
+    booking_url: ""                    # SET ME: Microsoft Bookings page for the program
+    meeting_duration: "15 minutes"
+    meeting_owner: "Myke DeShazo"
+
+icp:
+  industries:
+    - "assisted living facility"
+    - "residential care home"
+  company_size: "1 to 50 employees; 5 to 50+ licensed beds"
+  titles:
+    - "Owner"
+    - "Co-Owner"
+    - "Administrator"
+    - "Executive Director"
+    - "Managing Member"
+    - "Operator"
+  # Each place here is searched for each industry. Keep the names identical to
+  # the keys under geo_coordinates, which give the radius search.
+  geography:
+    - "Phoenix, AZ"
+    - "Scottsdale, AZ"
+    - "Mesa, AZ"
+    - "Tucson, AZ"
+  # Hiring caregivers or a second administrator often means a home is growing.
+  hiring_signals:
+    - "Caregiver"
+    - "Assisted Living Manager"
+    - "Administrator"
+  # Discovery runs around these points (lat,lng,radius km). Add metros as you expand.
+  geo_coordinates:
+    "Phoenix, AZ": "33.4484,-112.0740,40"
+    "Scottsdale, AZ": "33.4942,-111.9261,25"
+    "Mesa, AZ": "33.4152,-111.8315,30"
+    "Tucson, AZ": "32.2226,-110.9747,35"
+  keyword_variants:
+    "assisted living facility": ["assisted living home"]
+    "residential care home": ["memory care home"]
+
+channels:
+  email:
+    enabled: true
+    provider: "microsoft"        # microsoft | gmail | smtp; match the mailbox you connect
+    max_daily_sends: 40
+    require_approval: true       # every email waits for Myke's OK in the Outbox
+    link_domains: ["alffunding.com"]
+    phone_numbers: ["+1 623 401 3643"]
+    send_to_risky: false
+    max_bounce_rate: 0.03
+    warmup:
+      start_date: ""             # SET ME: the day warmup started on the sending mailbox
+      min_days: 14
+      start_sends: 5
+      daily_increase: 3
+      dkim_selector: ""
+    send_window:
+      start: "09:00"
+      end: "16:30"
+      weekdays_only: true
+      recipient_timezone: true
+    signature:
+      logo: ""
+      width: 120
+      alt: ""
+      link: ""
+      direction: "auto"
+  linkedin:
+    enabled: false
+    max_daily_connections: 0
+    max_daily_messages: 0
+
+usage:
+  max_daily_claude_percent: 60
+  heartbeat_interval_minutes: 15
+  quiet_hours:
+    start: "20:00"
+    end: "07:00"
+    timezone: "America/Phoenix"
+
+compliance:
+  # Added under every cold email at send time. CAN-SPAM needs a real postal
+  # address. The NMLS and Equal Housing lines ride along here so every cold
+  # email carries them. The sellbird-alf extension holds cold email while
+  # STREET ADDRESS is still in this block.
+  postal_address: |-
+    ALF Funding, offered through Zoom Home Lending
+    STREET ADDRESS, Scottsdale, AZ ZIP
+    Myke DeShazo, Executive Loan Officer, NMLS #1912347
+    Zoom Home Lending NMLS #2620616. Equal Housing Lender.
+    This is not a commitment to lend. All loans are subject to credit approval, underwriting and appraisal.
+    (623) 401-3643
+  opt_out_line: "Not the right fit? Just reply and let me know, and I won't email you again."
+  do_not_contact: []
+  precleared:
+    enabled: true
+    sender_country: "US"
+    address_source: "published"
+    prospect_country: "US"
+
+writer:
+  email_rules: "skills/email_rules.md"
+  sequence_length: 3
+
+# Leads from alffunding.com already go straight to Pipeline Desk through the
+# site's own Worker. Replies to cold email go there through the sellbird-alf
+# extension (PIPELINE_WEB_TOKEN in .env), not through webhooks.
