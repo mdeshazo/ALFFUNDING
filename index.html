@@ -124,7 +124,7 @@ footer .legal svg{flex:none;width:42px;height:42px}
   <div class="copy">
     <h1>Financing built for the future of <span>care.</span></h1>
     <p class="lead">Refinance, pull cash out, buy, or expand your assisted living home. One loan officer, real answers, and a plan that fits how care homes actually make money.</p>
-    <div class="cta"><a class="btn" href="#apply">See what you qualify for</a><a class="btn ghost" href="tel:+14803893038">Call (480) 389-3038</a></div>
+    <div class="cta"><a class="btn" href="#apply">See what you qualify for</a><a class="btn ghost" href="tel:+16234013643">Call (623) 401-3643</a></div>
   </div>
   <svg class="scene" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of a glowing future care campus at night with a glass dome courtyard">
     <defs>
@@ -242,7 +242,7 @@ footer .legal svg{flex:none;width:42px;height:42px}
         <li>A straight answer on what's realistic</li>
         <li>Every loan is subject to underwriting and appraisal</li>
       </ul>
-      <a class="phone" href="tel:+14803893038">(480) 389-3038</a>
+      <a class="phone" href="tel:+16234013643">(623) 401-3643</a>
       <p>Rather talk? Call the office line above.</p>
     </div>
     <div>
@@ -295,12 +295,12 @@ footer .legal svg{flex:none;width:42px;height:42px}
   <div class="wrap">
     <div class="cols">
       <div><strong>ALF Funding 2099</strong><br>Assisted living financing through Zoom Home Lending<br>Scottsdale, Arizona</div>
-      <div><strong>Office</strong><br><a href="tel:+14803893038">(480) 389-3038</a><br>Myke DeShazo, Senior Loan Officer</div>
+      <div><strong>Office</strong><br><a href="tel:+16234013643">(623) 401-3643</a><br>Myke DeShazo, Executive Loan Officer</div>
       <div><strong>Licensing</strong><br>Loan Officer NMLS #1912347<br>Zoom Home Lending NMLS #2620616<br><a href="https://www.nmlsconsumeraccess.org/">NMLS Consumer Access</a></div>
     </div>
     <div class="legal">
       <svg viewBox="0 0 42 42" aria-label="Equal Housing Lender"><path d="M4 18 L21 5 L38 18 V38 H4 Z" fill="none" stroke="#e8fbff" stroke-width="2.5" stroke-linejoin="round"/><rect x="12" y="21" width="18" height="3.5" fill="#e8fbff"/><rect x="12" y="28" width="18" height="3.5" fill="#e8fbff"/></svg>
-      <p>Equal Housing Lender. This is not a commitment to lend. All loans are subject to credit approval, underwriting, and appraisal. Programs, rates, terms, and conditions are subject to change without notice and not all applicants will qualify. Some assisted living loans are business purpose or commercial loans with different terms and disclosures than consumer mortgages. Myke DeShazo, NMLS #1912347. Zoom Home Lending, NMLS #2620616. Office (480) 389-3038.</p>
+      <p>Equal Housing Lender. This is not a commitment to lend. All loans are subject to credit approval, underwriting, and appraisal. Programs, rates, terms, and conditions are subject to change without notice and not all applicants will qualify. Some assisted living loans are business purpose or commercial loans with different terms and disclosures than consumer mortgages. Myke DeShazo, NMLS #1912347. Zoom Home Lending, NMLS #2620616. Office (623) 401-3643.</p>
     </div>
   </div>
 </footer>
@@ -395,8 +395,8 @@ footer .legal svg{flex:none;width:42px;height:42px}
     sentOk = status === 200 && data.ok === true;
     document.getElementById("done-title").textContent = sentOk ? "The office has your inquiry." : "We couldn't send this from the page.";
     document.getElementById("status").textContent = sentOk
-      ? "We'll call the number you entered. You can also reach the office at (480) 389-3038."
-      : "Call (480) 389-3038 and read them the summary below. If you try this form again, keep the same answers so two files aren't opened.";
+      ? "We'll call the number you entered. You can also reach the office at (623) 401-3643."
+      : "Call (623) 401-3643 and read them the summary below. If you try this form again, keep the same answers so two files aren't opened.";
     if (sentOk) { try { localStorage.removeItem(KEY); sessionStorage.removeItem(ID_KEY); } catch (e) {} }
     const shownMoney = id => { const n = money(document.getElementById(id)); return n ? "$" + Math.round(n).toLocaleString("en-US") : "Not given"; };
     const rows = [["Name", v("name")], ["Phone", v("phone")], ["Email", v("email")], ["Property", [v("city"), v("state")].filter(Boolean).join(", ")], ["Goal", v("goal")], ["Licensed beds", v("beds")], ["Est. value", shownMoney("value")], ["Loan amount", shownMoney("amount")]];
